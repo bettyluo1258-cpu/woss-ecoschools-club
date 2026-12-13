@@ -30,9 +30,10 @@ filterButtons.forEach((button) => {
 
 const stories = {
   quiet: {
-    title: 'A Pocket Full of Quiet',
+    title: 'Right Next to You',
     format: 'Illustrated mini-poster / All ages',
-    text: 'Mina finds a quiet moment on a busy school day. Her friends learn to make room for different needs.',
+    text: 'On a quiet city street, a young girl notices an older person and offers a helping hand beneath the soft rain. The scene celebrates everyday kindness, companionship, and the ways care can appear without words.',
+    image: './Untitled Design (2).png',
   },
   words: {
     title: 'The Words We Carry',
@@ -50,6 +51,7 @@ const storyDialog = document.querySelector('#story-dialog');
 const dialogFormat = document.querySelector('#dialog-format');
 const dialogTitle = document.querySelector('#dialog-title');
 const dialogStory = document.querySelector('#dialog-story');
+const dialogArt = document.querySelector('#dialog-art');
 
 document.querySelectorAll('[data-story]').forEach((button) => {
   button.addEventListener('click', () => {
@@ -57,6 +59,13 @@ document.querySelectorAll('[data-story]').forEach((button) => {
     dialogFormat.textContent = story.format;
     dialogTitle.textContent = story.title;
     dialogStory.textContent = story.text;
+    dialogArt.replaceChildren();
+    if (story.image) {
+      const image = document.createElement('img');
+      image.src = story.image;
+      image.alt = 'Artwork for Right Next to You';
+      dialogArt.append(image);
+    }
     storyDialog.showModal();
   });
 });
